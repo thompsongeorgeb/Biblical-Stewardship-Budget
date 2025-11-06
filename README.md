@@ -78,8 +78,8 @@ See **[START_HERE.md](./START_HERE.md)** for a quick overview, or **[QUICK_START
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
-   cd biblical-stewardship-budget
+   git clone https://github.com/thompsongeorgeb/Biblical-Stewardship-Budget.git
+   cd Biblical-Stewardship-Budget
    ```
 
 2. **Install dependencies**

@@ -1,124 +1,193 @@
-# Biblical Stewardship Budgeting App
+# Biblical Stewardship Budget
 
-A Next.js application for faithful financial stewardship, built with biblical principles at its core. This app helps users honor God with their wealth by prioritizing giving, tracking expenses with percentage-based budgeting, and maintaining a stewardship mindset.
+A comprehensive Christian budgeting application that helps users manage their finances according to biblical principles. Features include income tracking, tithing, expense management, personalized action plans, and context-aware Scripture guidance.
 
 ## Features
 
-### 🙏 **Stewardship-First Design**
-- **Giving prioritized**: Tithe and offerings positioned prominently
-- **Biblical encouragement**: Scripture verses integrated throughout the app
-- **Faithful perspective**: Emphasizes stewardship over ownership
+### 🔐 **Authentication & Multi-User Support**
+- Secure user registration and login with NextAuth.js
+- JWT-based sessions with bcrypt password hashing
+- Protected routes with middleware
+- Personalized data for each user
 
-### 💰 **Budget Management**
-- **Percentage-based budgeting**: Based on net spendable income
-- **Category tracking**: Housing (30%), Transportation (12%), etc.
-- **Variance analysis**: Track actual vs. budgeted expenses
-- **Real-time updates**: Edit budget allocations inline
+### 💰 **Income Tracking**
+- Track multiple income sources (W2, 1099, gig work, rental, investment)
+- Monthly and one-time income entries
+- Source-based categorization
+- Income analysis and projections
 
-### 💝 **Giving Tracker**
-- **Tithe calculation**: Automatic 10% calculation with override option
-- **Multiple giving types**: Tithe, offerings, missions, charity
-- **Check number tracking**: Complete giving history
-- **Annual summaries**: Track faithful giving throughout the year
+### 💝 **Giving & Tithing**
+- Prominently track tithes and charitable giving
+- Multiple giving types: tithe, offering, missions, charity
+- Giving percentage calculation
+- Annual giving summaries
 
-### 📊 **Dashboard Overview**
-- **Key metrics**: Income, giving, expenses, savings at a glance
-- **Budget status**: Visual indicators for categories over/under budget
-- **Future planning**: Social Security integration planning
-- **Portfolio tracking**: Investment account balances
+### 📊 **Expense Management**
+- Categorize expenses with detailed subcategories
+- Track spending patterns
+- Category-based budget analysis
+- Debt tracking and monitoring
 
-## Based on Your Excel Budget Structure
+### 🎯 **Action Plan System**
+- Personalized, practical money-saving recommendations
+- Priority-based action items (1=encouragement to 4=urgent)
+- Progress tracking with percentage completion
+- Rule-based generation from budget analysis
+- Expandable recommendations for each action
 
-This app was built by analyzing your existing "AABudget updated 10.14.25.xlsx" file and incorporates:
+### 📖 **Context-Aware Scripture**
+- Biblical guidance that adapts to your financial situation
+- Priority-based matching (debt → giving → overspending → encouragement)
+- 34+ scripture verses across 6 categories
+- Integrated throughout the app
 
-- **Your actual income sources**: Fuller Theological Seminary income
-- **Your expense categories**: All 10 categories with correct percentages
-- **Your investment accounts**: Schwab, TIAA, etc.
-- **Your debt payments**: AMEX, BNA, SBA loan structure
-- **Future planning**: Social Security starting January 2025
+### 💯 **Budget Health Score**
+- Visual indicator of financial health (0-100 scale)
+- Comprehensive budget analysis engine
+- 15+ metrics including debt-to-income ratio, savings rate, emergency fund
+- Identifies budget flags and areas for improvement
 
 ## Technology Stack
 
-- **Frontend**: Next.js 14 with TypeScript
-- **Styling**: Tailwind CSS with custom stewardship theme
+- **Framework**: Next.js 14 (App Router) with TypeScript
+- **Database**: PostgreSQL with Prisma ORM
+- **Authentication**: NextAuth.js with JWT sessions
+- **Styling**: Tailwind CSS
+- **Validation**: Zod
 - **Icons**: Lucide React
-- **Database**: PostgreSQL schema provided
-- **Charts**: Recharts for visualizations
+- **State Management**: React Hooks with @tanstack/react-query
+
+## Architecture
+
+- **19 Database Models**: Complete schema for users, income, expenses, giving, budgets, actions, and scripture
+- **33 API Endpoints**: RESTful API for all features
+- **3 Core Engines**: Budget analysis, rules engine, and scripture engine
+- **Server-Side Rendering**: Next.js App Router with React Server Components
+- **Protected Routes**: Middleware-based authentication
 
 ## Getting Started
 
+See **[START_HERE.md](./START_HERE.md)** for a quick overview, or **[QUICK_START.md](./QUICK_START.md)** for detailed setup instructions.
+
 ### Prerequisites
-- Node.js 18+ 
+- Node.js 18+
 - npm or yarn
-- PostgreSQL database (for production)
+- PostgreSQL database
 
-### Installation
+### Quick Setup
 
-1. **Install dependencies**:
+1. **Clone the repository**
    ```bash
-   npm install
+   git clone <your-repo-url>
+   cd biblical-stewardship-budget
    ```
 
-2. **Start the development server**:
+2. **Install dependencies**
+   ```bash
+   npm install --legacy-peer-deps
+   ```
+
+3. **Set up environment variables**
+   ```bash
+   cp .env.example .env.local
+   ```
+   Edit `.env.local` with your database URL and NextAuth secret.
+
+4. **Set up the database**
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   npm run db:seed
+   ```
+
+5. **Run the development server**
    ```bash
    npm run dev
    ```
 
-3. **Open your browser**:
-   Navigate to [http://localhost:3000](http://localhost:3000)
+6. **Visit the app**
+   Navigate to [http://localhost:3000/register](http://localhost:3000/register) to create an account.
 
-## Pages & Features
+## Documentation
+
+- **[START_HERE.md](./START_HERE.md)** - Quick overview and testing guide
+- **[QUICK_START.md](./QUICK_START.md)** - 5-minute setup guide with database options
+- **[SETUP.md](./SETUP.md)** - Complete setup and deployment guide
+- **[API_DOCUMENTATION.md](./API_DOCUMENTATION.md)** - Complete API reference (33 endpoints)
+- **[IMPLEMENTATION_SUMMARY.md](./IMPLEMENTATION_SUMMARY.md)** - Technical overview of all features
+- **[ACTIONS_PAGE_GUIDE.md](./ACTIONS_PAGE_GUIDE.md)** - Actions page feature guide
+
+## Pages
+
+### 🔐 **Authentication**
+- `/register` - User registration with secure password hashing
+- `/login` - User login with session management
 
 ### 🏠 **Dashboard** (`/`)
 - Monthly income, giving, and expense overview
-- Beautiful charts and visualizations
-- Budget category status with visual indicators
-- Biblical encouragement with Proverbs 3:9
-- Future planning notifications
+- Budget health score display
+- Context-aware scripture
+- Quick access to action items
 
 ### 💰 **Income** (`/income`)
-- Track Fuller Seminary income sources
-- Social Security planning for 2025
-- Investment and retirement income
-- Monthly/annual projections
-- Active/inactive income management
+- Track multiple income sources
+- Add income entries
+- View income history
+- Source-based categorization
 
 ### 💝 **Giving** (`/giving`)
-- Add/edit giving entries with check numbers
-- Track tithes, offerings, missions, and charity
-- Monthly giving summaries
-- Biblical encouragement with 2 Corinthians 9:7
+- Add/edit giving entries
+- Track tithes, offerings, missions, charity
+- Monthly and annual summaries
+- Giving percentage tracking
 
 ### 📊 **Budget** (`/budget`)
-- Detailed budget categories based on your Excel structure
-- Inline editing of budgeted and actual amounts
-- Variance tracking with color-coded indicators
-- Subcategory breakdown for each major category
+- Category-based expense tracking
+- Budget vs actual comparison
+- Variance analysis
+- Subcategory breakdown
+
+### 🎯 **Actions** (`/actions`)
+- View personalized action items
+- Track progress on recommendations
+- Filter by status (active, in progress, completed)
+- Expandable recommendations with practical steps
+- Scripture integration for each action
 
 ### 📈 **Reports** (`/reports`)
-- Annual giving summaries for tax purposes
 - Budget variance analysis
-- Tax-ready giving statements
-- Stewardship review with biblical encouragement
+- Giving summaries
+- Financial trends
+- Health score history
 
 ### ⚙️ **Settings** (`/settings`)
-- Customize budget percentages
-- Set default tithe percentage
-- Configure notifications
-- Export/import data backup
-- Biblical quote preferences
+- User profile management
+- Budget preferences
+- Notification settings
+- Data export/import
 
 ## Database Schema
 
-The app includes a complete PostgreSQL schema (`schema.sql`) with:
+The app includes 19 Prisma models covering:
 
-- **Users & Authentication**: Secure user accounts
+- **Users & Authentication**: Secure user accounts with password hashing
 - **Budget Periods**: Monthly budget tracking
-- **Income Sources**: Multiple income streams
-- **Expense Categories**: Hierarchical category structure
-- **Giving Entries**: Detailed giving history
-- **Investment Accounts**: Portfolio tracking
-- **Stewardship Content**: Biblical encouragement system
+- **Income**: Sources and entries with multiple income types
+- **Expenses**: Categories, subcategories, and entries
+- **Giving**: Tithing and charitable giving tracking
+- **Investments**: Account balances and portfolio tracking
+- **Actions**: Action items with progress tracking and recommendations
+- **Scripture**: Stewardship content with context-aware selection
+- **Budget Rules**: Rule engine for generating action items
+- **User Settings**: Customizable preferences
+
+## Environment Variables
+
+Required environment variables (see `.env.example`):
+
+- `DATABASE_URL`: PostgreSQL connection string
+- `NEXTAUTH_URL`: Your application URL (http://localhost:3000 for development)
+- `NEXTAUTH_SECRET`: Random secret for JWT encryption (generate with `openssl rand -base64 32`)
 
 ## Biblical Foundation
 
